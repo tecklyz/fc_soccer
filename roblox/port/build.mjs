@@ -45,6 +45,25 @@ const PATCH = { 'players/looks.js': [['plays[a][i]', 'plays[a].charAt(i)'], ["c[
     ['const CLUB_N = CLUBS.length;', 'const LEGENDS = CLUBS.pop();\nconst CLUB_N = CLUBS.length;'],
     ['CLUBS.push(...UCL_EXTRA);', 'CLUBS.push(...UCL_EXTRA, LEGENDS);']],
   'teams/squad.js': [['const drSave = () => {', "if (draftInv.myClub === 'TEC') draftInv.myClub = null;\nconst drSave = () => {"]],
+  // there are no 3D pictures here: every card gets a face drawn by client/Face, in the club's shirt
+  'modes/my-club.js': [
+    [`<span class="ph">\${url ? \`<img alt="" src="\${url}">\` : '<i class="spin"></i>'}</span>`, `<span class="ph"><img alt="" data-who="\${srcA(clubAb, num)}#\${srcN(num)}" src="\${clubShirt(num)}"></span>`],
+    ['want = [...used, ...clubReserves(used)].filter(', 'want = [].filter('],
+    ['let clubFillT = null;\n', `let clubFillT = null;
+const clubShirts = {};
+function clubShirt(num) {
+  const C = clubOf(clubAb),
+    gk = natPos(clubAb, num) === 'GK',
+    k = clubAb + (gk ? '-' : '#') + shirtN(num);
+  if (!clubShirts[k]) {
+    const cv = document.createElement('canvas');
+    drawShirt(cv, gk ? { body: C.gk || 0x2a2f38, shorts: C.gk || 0x2a2f38, num: '#14161c' } : C.home, String(shirtN(num)));
+    clubShirts[k] = cv.toDataURL();
+  }
+  return clubShirts[k];
+}
+`],
+  ],
   // 12 clubs: nobody rests
   'modes/league.js': [['  T.push(null);', '  if (T.length % 2) T.push(null);'],
     ['Array.isArray(sv.fixtures)) lg = sv;', "Array.isArray(sv.fixtures) && !sv.fixtures.some((f) => f.a === 'TEC' || f.b === 'TEC')) lg = sv;"],
@@ -117,9 +136,10 @@ const NO_SHOP = {
     ['<span>🎟 ${10 * cost}</span>', "<span>${P.only ? 'Not open yet' : '🎟 ' + 10 * cost}</span>"],
   ],
 };
-Object.assign(PATCH, /^local ON = true/m.test(fs.readFileSync(new URL('../fc/shared/Products.luau', import.meta.url), 'utf8')) ? ROBUX_SHOP : NO_SHOP);
+for (const [f, l] of Object.entries(/^local ON = true/m.test(fs.readFileSync(new URL('../fc/shared/Products.luau', import.meta.url), 'utf8')) ? ROBUX_SHOP : NO_SHOP)) PATCH[f] = [...(PATCH[f] || []), ...l];
 // secret codes are checked by the server (port/codes.js); the scrambled codes go into a server script, not into the game
 PATCH['modes/draft.js'].push(['// secret codes (they work', '', 'function drDo(n) {']);
+PATCH['modes/draft.js'].push(['<span class="ph shirt">', '<span class="ph">']);
 const codes = [...read('modes/draft.js').matchAll(/^  '([0-9a-f]{64})': '(\w+)',$/gm)];
 if (!codes.length) throw new Error('no secret codes found');
 fs.writeFileSync(new URL('../fc/server/Codes.luau', import.meta.url), `-- Made by port/build.mjs from the website's code. The scrambled secret codes and what each one gives\nreturn {\n${codes.map(([, h, k]) => `\t["${h}"] = "${k}",\n`).join('')}}\n`);
@@ -185,7 +205,7 @@ const source = (f) => {
     s = s.replace(a, () => b);
   }
   if (f === 'modes/draft.js') s = "import { CLUB_N, Robux, cardBase, lineups, sellCard, shopBuy } from 'roblox';\n" + s + add('./robux-shop.js') + add('./codes.js') + add('./bank-draft.js');
-  if (f === 'modes/my-club.js') s = "import { bankClub, feedCard, isBusy, isCard } from 'roblox';\n" + s + add('./bank-club.js');
+  if (f === 'modes/my-club.js') s = "import { bankClub, drawShirt, feedCard, isBusy, isCard } from 'roblox';\n" + s + add('./bank-club.js');
   if (/\bBank\./.test(s)) s = "import { Bank } from 'roblox';\n" + s;
   return s;
 };

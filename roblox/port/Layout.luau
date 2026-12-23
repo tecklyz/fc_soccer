@@ -361,7 +361,16 @@ return function(JS, DOM, rules, measure)
 			local s = shownText(b)
 			hi = width(s, b.st)
 			if b.st.v["white-space"] == "nowrap" then lo = hi else
-				for w in s:gmatch("%S+") do lo = math.max(lo, width(w, b.st)) end
+				-- added up word by word, the way flow() places them, so a box as wide as its text never wraps it
+				hi = 0
+				for gap, w in s:gmatch("(%s*)(%S*)") do
+					if gap ~= "" then hi += width(" ", b.st) end
+					if w ~= "" then
+						local one = width(w, b.st)
+						lo = math.max(lo, one)
+						hi += one
+					end
+				end
 			end
 			b.nat = { lo, hi }
 			return lo, hi
@@ -650,7 +659,8 @@ return function(JS, DOM, rules, measure)
 			if h and #lines == 1 then tall = math.max(tall, h) end
 			local left = w - sum
 			local start, between = shift(st.v["justify-content"], left, #l)
-			local x = x0 + (if autos > 0 then 0 else start)
+			if autos > 0 and left > 0 then start, between = 0, 0 end -- the auto margins take all the room
+			local x = x0 + start
 			for _, k in l do
 				local a = k.st.v["align-self"] or align
 				local room = tall - k.m[1] - k.m[3]
@@ -1065,7 +1075,7 @@ return function(JS, DOM, rules, measure)
 		end
 		local look = visible(b)
 		local clip = v["overflow-y"] == "auto" or v["overflow-y"] == "hidden" or v["overflow-x"] == "hidden" or v["overflow-x"] == "auto"
-		if b.tag == "body" then clip = false end
+		if b.tag == "body" or v["text-overflow"] == "ellipsis" then clip = false end -- long text is cut by its label; clipping would shave letters like y and g
 		local scroll = v["overflow-y"] == "auto" and (b.inner or 0) > h + 1
 		local z = tonumber(v["z-index"])
 		local d = b.node and data[b.node]

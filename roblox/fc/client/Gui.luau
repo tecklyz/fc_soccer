@@ -4,6 +4,8 @@ local Players = game:GetService("Players")
 local TextService = game:GetService("TextService")
 local UserInputService = game:GetService("UserInputService")
 
+local Face = require(script.Parent.Face)
+
 local Gui = {}
 local DOM, Layout, JS, Game
 local screen, root
@@ -123,7 +125,7 @@ local function box(parent, x, y, w, h, color, round, turn)
 	f.Parent = parent
 	return f
 end
-local function drawShirt(parent, kit, num, look)
+local function drawShirt(parent, kit, num)
 	local area = Instance.new("Frame")
 	area.Name = "Shirt"
 	area.BackgroundTransparency = 1
@@ -135,16 +137,6 @@ local function drawShirt(parent, kit, num, look)
 	local body = hex(kit.body)
 	local sleeve = if kit.sleeve then hex(kit.sleeve) elseif kit.stripe then hex(kit.stripe) else body
 	local top, tall = 0.06, 0.88
-	if look then
-		top, tall = 0.42, 0.66
-		local skin = hex(look.skin or 0xc48d6b)
-		box(area, 0.5, 0.39, 0.13, 0.16, skin:Lerp(Color3.new(), 0.12), 0.2) -- neck
-		if look.st ~= "0" then box(area, 0.5, 0.17, 0.33, 0.3, hex(look.hair or 0x2a1c12), 0.45) end
-		box(area, 0.5, 0.225, 0.28, 0.31, skin, 0.45)
-		if look.st ~= "0" then box(area, 0.5, 0.09, 0.27, 0.1, hex(look.hair or 0x2a1c12), 0.5) end
-		for _, x in { 0.445, 0.555 } do box(area, x, 0.225, 0.03, 0.035, Color3.fromRGB(25, 20, 20), 0.5) end
-		box(area, 0.5, 0.315, 0.08, 0.014, Color3.fromRGB(110, 50, 45), 0.5)
-	end
 	box(area, 0.2, top + tall * 0.27, 0.2, tall * 0.44, sleeve, 0.15, 33)
 	box(area, 0.8, top + tall * 0.27, 0.2, tall * 0.44, sleeve, 0.15, -33)
 	box(area, 0.5, top + tall / 2, 0.54, tall, body, 0.08)
@@ -174,10 +166,11 @@ local function art(rec, item)
 		local shirt = DOM.shirts[tonumber(source:match("^shirt:(%d+)$")) or 0]
 		if shirt then
 			kit, num, id = shirt.kit, shirt.num, source
-			local a, n = (d.dataset.face or d.dataset.ready or ""):match("^(.-)#(%d+)$")
+			local a, n = (d.dataset.who or d.dataset.face or d.dataset.ready or ""):match("^(.-)#(%d+)$")
 			if a then
 				local ok, found = pcall(Game.namedLook, a, tonumber(n))
 				look = if ok and found and found ~= JS.null then found else {}
+				id ..= `|{a}#{n}|{look.named}`
 			end
 		end
 	end
@@ -185,7 +178,7 @@ local function art(rec, item)
 	rec.art = id
 	local old = rec.object:FindFirstChild("Shirt")
 	if old then old:Destroy() end
-	if kit then drawShirt(rec.object, kit, num, look) end
+	if look then Face.show(rec.object, id, kit, look) elseif kit then drawShirt(rec.object, kit, num) end
 end
 
 -- ---------- canvases: radar, formation preview, the line you draw for a free kick ----------

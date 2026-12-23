@@ -1,6 +1,6 @@
 # FC Fifa on Roblox (the full 11 v 11 game)
 
-The website's own code, translated to Luau. Open `../copy-paste/FCFifa-Codes.rbxlx` in Roblox Studio and press Play.
+The website's own code, translated to Luau. Open `../copy-paste/FCFifa-Faces.rbxlx` in Roblox Studio and press Play.
 
 - `game/`: made from `../../src` by `node ../port/build.mjs <folder with acorn and js2luau.mjs> fc/game`. Don't edit by hand.
 - `client/`: stadium and players (`View`), menus and match display (`Gui`), keys and the frame loop (`Main`). Sound ids go in `SOUNDS` in `Main`.
@@ -13,3 +13,4 @@ The website's own code, translated to Luau. Open `../copy-paste/FCFifa-Codes.rbx
 - Tokens, shards, cards and ranks are kept by `server/Bank`, which runs the game's own card code. `client/Bank` only asks. The places in the game that ask it are listed under `BANK` in `../port/build.mjs`; the checks are in `../port/bank-draft.js` and `../port/bank-club.js`.
 - A trophy's prize needs 5 matches you played yourself since the last one. Match results can't be checked, only their time and amounts, because matches run in the player's game.
 - Secret codes: the box at the bottom of the Draft page. `../port/codes.js` is the screen and the rewards; `server/Bank` checks the code (one try a second). The scrambled codes are in `server/Codes`, made by the build from `../../src/modes/draft.js`, so they never reach a player's game. Codes work every time, for anyone who knows them.
+- Player pictures: Roblox only shows images uploaded to it, so the website's pictures in `public/cards` can't be used. `client/Face` draws each player from his skin, hair, beard and extras in `../../src/data/player-looks.js`.

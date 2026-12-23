@@ -210,6 +210,13 @@ local services = {}
 game = make("DataModel", "Game", true)
 state[game].service = true
 local gmeta = getmetatable(game)
+METHODS.Clone = function(o)
+	local c = make(state[o].class, nil, true)
+	for k, v in state[o].p do if k ~= "Parent" then state[c].p[k] = v end end
+	for k, v in state[o].attrs do state[c].attrs[k] = v end
+	for _, k in state[o].kids do k:Clone().Parent = c end
+	return c
+end
 METHODS.GetService = function(_, n) if not services[n] then services[n] = make(n, n, true) services[n].Parent = game end return services[n] end
 workspace = game:GetService("Workspace")
 workspace.CurrentCamera = make("Camera", "Camera", true)

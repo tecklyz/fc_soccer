@@ -4,8 +4,8 @@ local NaN = 0 / 0
 return function(Game)
 	local cardStats, pr, prCache, PR_W, PR_H, prInit, portrait, clubAb, clubSel, clubSaved, clubMsg, clubChg
 	local clubLoad, renderStarter, closeClub, clubXI, clubBench, clubPortrait, faceKey, CARDS, ready, cardsLoaded, readyFace, kitOf
-	local clubKit, faceT, FACE_WORK, FACE_WAIT, nameOfN, cardHTML, clubFillT, clubFill, trPick, trSpare, upgPanel, upgDo
-	local trConfirm, clubReserves, clubTap, bankHas
+	local clubKit, faceT, FACE_WORK, FACE_WAIT, nameOfN, cardHTML, clubFillT, clubShirts, clubShirt, clubFill, trPick, trSpare
+	local upgPanel, upgDo, trConfirm, clubReserves, clubTap, bankHas
 	-- ----- My Club: the squad as player cards on a pitch; tap one card, then another, to swap them -----
 	Game.posOf = function(f)
 		if not JS.t(f) or f.role == "GK" then
@@ -411,7 +411,7 @@ return function(Game)
 		return "<button type=\"button\" class=\"pc t-" .. JS.s(Game.tierOf(o)) .. (if JS.t(cd) and cd.a == Game.BDO.abbr then " bdo" else "") .. (if clubSel == k then " sel" else "") .. "\" data-k=\"" .. JS.s(k) .. "\" data-n=\"" .. JS.s(num) .. "\" " .. JS.s(extra) .. ">\n    <span class=\"ovr" .. (if off then " oop" else "") .. "\"" .. (if off then " title=\"Out of position: " .. JS.s(o) .. " → " .. JS.s(oR) .. "\"" else "") .. ">" .. JS.s(oR) .. "</span><span class=\"pos\">" .. JS.s(np) .. "</span>" .. JS.s(Game.chip2(Game.srcA(clubAb, num))) .. JS.s((function()
 			local u = Game.upgOf(clubAb, num)
 			return (if (o or NaN) >= 130 and JS.t(u.el) then "<span class=\"rkP el\">★</span>" else (if JS.t(u.rk) then "<span class=\"rkP r" .. JS.s(u.rk) .. "\">★" .. JS.s(u.rk) .. "</span>" else "")) .. (if JS.t(u.tr) then "<span class=\"trP2\">T" .. JS.s(math.min(Game.TRAIN_MAX, u.tr)) .. "</span>" else "")
-		end)()) .. "\n    <span class=\"ph\">" .. (if JS.t(url) then "<img alt=\"\" src=\"" .. JS.s(url) .. "\">" else "<i class=\"spin\"></i>") .. "</span>\n    <span class=\"nm" .. (if JS.t(cd) and cd.a == Game.BDO.abbr and (JS.len(nm) or NaN) > 9 then " long" else "") .. "\">" .. JS.s(Game.esc((if JS.t(nm) then nm else "Number " .. JS.s(Game.shirtN(num))))) .. "</span><span class=\"no\">" .. (if JS.t(cd) then JS.s(Game.esc(JS.orf(JS.orf(Game.bdoTag(cd.a, cd.n), function() return Game.clubOf(cd.a).short end), function() return Game.clubOf(cd.a).name end))) .. " · " else "") .. "#" .. JS.s(Game.shirtN(num)) .. "</span></button>" .. (if JS.t(slotPos) then "<em class=\"slot" .. (if off then " off" else "") .. "\">" .. JS.s(slotPos) .. "</em>" else "")
+		end)()) .. "\n    <span class=\"ph\"><img alt=\"\" data-who=\"" .. JS.s(Game.srcA(clubAb, num)) .. "#" .. JS.s(Game.srcN(num)) .. "\" src=\"" .. JS.s(clubShirt(num)) .. "\"></span>\n    <span class=\"nm" .. (if JS.t(cd) and cd.a == Game.BDO.abbr and (JS.len(nm) or NaN) > 9 then " long" else "") .. "\">" .. JS.s(Game.esc((if JS.t(nm) then nm else "Number " .. JS.s(Game.shirtN(num))))) .. "</span><span class=\"no\">" .. (if JS.t(cd) then JS.s(Game.esc(JS.orf(JS.orf(Game.bdoTag(cd.a, cd.n), function() return Game.clubOf(cd.a).short end), function() return Game.clubOf(cd.a).name end))) .. " · " else "") .. "#" .. JS.s(Game.shirtN(num)) .. "</span></button>" .. (if JS.t(slotPos) then "<em class=\"slot" .. (if off then " off" else "") .. "\">" .. JS.s(slotPos) .. "</em>" else "")
 	end
 	
 	Game.renderClub = function()
@@ -616,10 +616,22 @@ return function(Game)
 	end
 	
 	-- draw any missing portraits a few at a time so the screen opens straight away
+	clubShirt = function(num)
+		local C = Game.clubOf(clubAb)
+		local gk = Game.natPos(clubAb, num) == "GK"
+		local k = JS.s(clubAb) .. (if gk then "-" else "#") .. JS.s(Game.shirtN(num))
+		if not JS.t(clubShirts[k]) then
+			local cv = JS.document.createElement("canvas")
+			Game.drawShirt(cv, (if gk then { body = JS.or_(C.gk, 0x2a2f38), shorts = JS.or_(C.gk, 0x2a2f38), num = "#14161c" } else C.home), JS.String(Game.shirtN(num)))
+			clubShirts[k] = cv.toDataURL()
+		end
+		return clubShirts[k]
+	end
+	
 	clubFill = function()
 		JS.clearTimeout(clubFillT)
 		local used = JS.Set.new(JS.cat(clubXI():map(function(p) return p.num end), clubBench()))
-		local want = (JS.cat(used, clubReserves(used))):filter(function(n) return not prCache:has(JS.s(clubAb) .. "#" .. JS.s(n)) end)
+		local want = (JS.arr({}, 0)):filter(function(n) return not prCache:has(JS.s(clubAb) .. "#" .. JS.s(n)) end)
 		if not JS.t(JS.len(want)) or JS.t(Game.S_("#clubOv").hidden) then
 			return
 		end
@@ -968,6 +980,7 @@ return function(Game)
 		cardsLoaded["then"](function() return Game.whenReal(Game.fillFaces) end)
 		nameOfN = function(abbr, num) return Game.nmOf(Game.srcA(abbr, num), Game.srcN(num)) end
 		clubFillT = nil
+		clubShirts = {}
 		trPick = nil
 		trSpare = function(exNum)
 			return Game.draftInv.cards:map(function(c, i) return { c = c, i = i, num = JS.add(100, i) } end):filter(function(x)
