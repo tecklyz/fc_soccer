@@ -1,0 +1,52 @@
+{
+  "name": "FC Fifa",
+  "tree": {
+    "$className": "DataModel",
+    "ReplicatedStorage": {
+      "Shared": {
+        "$className": "Folder",
+        "Products": {
+          "$path": "fc/shared/Products.luau"
+        },
+        "Engine": {
+          "$path": "fc/shared/Engine.luau"
+        },
+        "FC": {
+          "$className": "Folder",
+          "JS": {
+            "$path": "port/JS.luau"
+          },
+          "THREE": {
+            "$path": "port/THREE.luau"
+          },
+          "DOM": {
+            "$path": "port/DOM.luau"
+          },
+          "Layout": {
+            "$path": "port/Layout.luau"
+          },
+          "Game": {
+            "$path": "fc/game"
+          }
+        }
+      }
+    },
+    "ServerScriptService": {
+      "Server": {
+        "$path": "fc/server"
+      }
+    },
+    "StarterPlayer": {
+      "StarterPlayerScripts": {
+        "Client": {
+          "$path": "fc/client"
+        }
+      }
+    },
+    "Players": {
+      "$properties": {
+        "CharacterAutoLoads": false
+      }
+    }
+  }
+}

@@ -1,0 +1,273 @@
+-- Made from src/data/player-faces.js by roblox/tools/build.mjs. Change it there, or here if you no longer rebuild from the website's code.
+local JS = require(script.Parent.Parent.JS)
+local NaN = 0 / 0
+return function(Game)
+	-- runs once, after every module has its functions
+	return function()
+		-- Face shapes of well-known players, as amounts of the shapes in public/players/head.json. Everyone else gets a face of his own from his name.
+		Game.FACE_LIST = "\nC. Ronaldo: tri.25 invtri.07 long.28 chinW+.18 chinP+.25 noseL-.19 noseD+.25 tipUp.07 mouthW-.20 browD.11 cheek+.40 cheekV+.12 eyeDown.20 slantDown.12 innerDown.15 eyeW-.11 browB.07 noseUp.18 base+.11 noseV+.12 baseUp.11 mouthUp.28 mouthF.79 upLip+.16 loLip-.26 progn+.10 squint.30 jaw+.38 square.15 rect.20 cheekV-.20 browF.20 lips-.10\nMessi: oval.3 noseL+.4 hump.2 chinW-.5 jaw-.6 thin.3 eye-.2 lips-.2\nNeymar: oval.3 thin.4 chinW-.3\nRonaldo: round.5 cheekV+.4 lips+.3 noseW+.2 eyeOut.3\nRonaldinho: long.35 chinP-.15 chinH-.10 noseL-.10 noseD-.21 mouthW+.55 lips+.05 eyeOut.36 cheek+.40 cheekV+.05 headW-.22 nubian.14 lidOut+.21 eyeDown.29 slantDown.24 noseDown.09 base+.20 mouthB.30 loLip-.15 bow+.09 progn-.20 chinTri.09 smile.40 grin.60 part.90 pullLow.60 squint.40 noseW+.35 flare+.25 cheekV-.15 laugh.50 browF.15\nMbappé: oval.07 diamond.12 chinP+.21 chinH+.10 chinH-.24 jaw+.30 noseL+.18 noseL-.30 noseD+.65 tipUp.12 lips-.09 eyeOut.09 browD.33 cheekV+.12 headW+.12 lidOut+.07 eyeDown.14 slantDown.10 browB.09 nostril+.09 noseV+.11 mouthUp.22 mouthDown.22 mouthF.18 upLip-.35 loLip-.53 progn-.15 cheekDown.18 smile.30 cornerUp.15 squint.20 noseW+.25 flare+.25 browF.15 cheek+.20\nHaaland: rect.5 long.3 jaw+.5 noseL+.3 browF.5 lips+.2 eye-.3\nDe Bruyne: round.2 noseW+.1 chinP-.2 jaw+.2\nModrić: long.3 thin.4 noseL+.3 noseD+.1 tipDown.1 cheekV-.4\nZidane: long.2 noseL+.3 noseD+.1 jaw+.2 lips-.2 thin.2\nIbrahimović: long.5 noseL+.8 noseD+.5 noseW+.3 jaw+.3 chinH+.4\nMohamed Salah: noseW+.3 browF.3 cheek+.2 noseL+.2\nRooney: square.5 fat.3 browF.4 noseW+.2 chinW+.3 eye-.3 earOut.4\nHarry Kane: long.3 jaw+.3 chinH+.4 mouthW+.2 lips-.2\nLewandowski: rect.4 jaw+.4 cheek+.4 eye-.1\nSuárez: mouthW+.4 cheekV+.4 round.3 eye+.2 noseL+.2 lips+.2\nBenzema: oval.3 browF.2 jaw+.2\nKroos: rect.3 jaw+.3 lips-.1\nSergio Ramos: rect.4 jaw+.5 noseL+.2 browF.2\nVinícius Jr.: lips+.4 noseW+.3 mouthW+.3 thin.2\nCourtois: long.6 noseL+.4 thin.3 chinH+.2\nKanté: round.4 mouthW+.3 young.3 lips+.2\nPogba: long.2 cheek+.3 lips+.2\nGriezmann: oval.4 thin.2 noseL+.3 chinW-.2\nBeckham: rect.3 jaw+.4 cheek+.3 lips+.1\nGerrard: rect.3 forehead+.3 browF.3 jaw+.2\nLampard: round.2 chinW+.2 cheekV+.2\nBuffon: long.3 jaw+.4 noseL+.4 browF.3\nPirlo: long.4 noseL+.3 thin.2 eye-.2\nMaldini: rect.4 jaw+.3 cheek+.3\nTotti: rect.3 jaw+.3 noseL+.2 lips+.1\nKaká: oval.3 chinP+.2 young.2\nRoberto Carlos: round.4 chinW+.3 fat.2 lips+.1\nMaradona: round.5 fat.2 noseW+.2 cheekV+.3\nPelé: round.3 lips+.2 noseW+.3 cheek+.2\nIniesta: oval.3 noseL+.3 chinW-.2 lips-.2\nPuyol: rect.3 noseL+.5 noseD+.2 jaw+.3\nNeuer: square.3 jaw+.4 eye-.1\nRobben: long.4 noseL+.4 thin.4 old.2\nVan Dijk: rect.4 jaw+.4 forehead+.2\nBale: long.2 chinH+.3 earOut.4 jaw+.2\nSon Heung-min: round.4 cheekV+.2 young.2\nBellingham: oval.3 lips+.2 young.3 noseL+.1\nSaka: round.4 young.4 cheekV+.3\nPhil Foden: young.4 round.2 noseW+.1\nFerdinand: long.4 lips+.2 chinH+.2\nGiggs: thin.4 long.2 noseL+.2 browF.2\nRibéry: long.3 cheekV-.4 noseL+.3 jaw+.2\nLukaku: square.4 fat.2 lips+.2\nDrogba: rect.3 cheek+.5 cheekV-.2 lips+.2\nHenry: oval.4 thin.2 lips+.1\nVieira: long.4 thin.3 lips+.2\nCruyff: thin.5 long.3 noseL+.4 chinW-.3\nStam: square.6 jaw+.6 browF.4 neckW.6\nB. Fernandes: thin.4 long.2 noseL+.2 cheekV-.2\nFellaini: long.4 noseW+.3 lips+.2 jaw+.2\nValderrama: rect.2 noseW+.3 lips+.1\nHiguita: round.2 noseW+.3\nDavids: square.2 cheek+.3 jaw+.3\nPetr Čech: long.4 noseL+.3 jaw+.2\nOsimhen: oval.3 cheek+.4 thin.3\nCasillas: oval.3 browF.2 lips+.1\nXavi: rect.2 browF.3 noseL+.1\nNedvěd: rect.3 cheek+.3 noseL+.2\nCannavaro: square.3 jaw+.3 cheek+.3\nKahn: thin.18 oval.42 round.10 square.32 tri.25 chinW+.10 chinP+.41 chinH+.24 chinH-.16 jaw+.34 noseW+.25 noseL-.12 noseD+.64 tipDown.17 mouthW+.50 eye-.52 eyeOut.34 browD.10 cheekV-.10 temple-.17 eyeH-.16 lidIn-.14 eyeDown.44 slantDown.13 eyeW+.14 eyeW-.18 browB.10 flare-.07 nostril+.34 tipW-.13 noseUp.25 base+.28 noseV-.10 mouthUp.30 mouthF.20 upLip-.13 loLip-.31 progn+.31 jawDrop+.10 chinTri.08 cheek+.35 browF.25 squint.35 long.25 lips-.10\nBeckenbauer: long.2 cheek+.3 thin.2\nFabinho: long.3 thin.3 lips+.2\nAlan Shearer: square.3 forehead+.3 jaw+.3 browF.2\nBeardsley: round.3 chinW-.2 noseW+.2\nGascoigne: round.4 fat.2 cheekV+.3\nDanny Blind: long.3 forehead+.3 noseL+.2\nGinola: rect.3 cheek+.3 jaw+.3\nColoccini: thin.4 long.3 noseL+.3 cheekV-.3\nCucurella: thin.4 long.3 noseL+.3 cheekV-.2\nWillian: thin.3 oval.3 noseW+.2\nGianfranco Zola: rect.2 jaw+.2 mouthW+.2 eye-.1\nHyypiä: long.4 chinH+.3 noseL+.2 jaw+.2\nCarragher: long.3 noseL+.3 chinH+.2 lips-.2\nAlexander-Arnold: oval.3 young.3 lips+.2 noseW+.1\nThiago: oval.3 lips+.2 noseL+.2\nChicharito: round.3 young.2 mouthW+.2\nOchoa: oval.3 noseL+.2 cheekV-.1\nRafa Márquez: long.3 noseL+.2 jaw+.2 mouthW+.2\nHugo Sánchez: oval.3 noseL+.2 browF.2\nAlphonso Davies: oval.3 lips+.3 noseW+.3 young.2\nJonathan David: oval.3 lips+.3 noseW+.3 forehead+.2\nKeylor Navas: oval.3 mouthW+.3 noseL+.2\nBryan Ruiz: long.4 thin.3 noseL+.3\nDan Burn: long.6 chinH+.4 noseL+.3 jaw+.2\nReus: long.3 thin.3 noseL+.2 cheek+.2\nSchmelzer: rect.3 jaw+.3 cheek+.2\nJadon Sancho: oval.3 young.3 noseW+.2\nZé Roberto: long.3 cheek+.3 lips+.2\nWirtz: young.4 oval.3 noseL+.1\nKai Havertz: long.4 thin.3 noseL+.2 young.2\nUpamecano: square.3 lips+.3 noseW+.3 browF.2\nKonaté: oval.3 lips+.2 noseW+.3\nDani Olmo: long.3 thin.3 noseL+.2 cheek+.2\nTimo Werner: long.3 noseL+.3 jaw+.2\nGötze: round.3 young.3 cheek+.2\nHasebe: oval.3 thin.2 cheek+.2\nDonnarumma: long.4 noseL+.4 noseD+.2 browF.2\nRaí: long.3 noseL+.3 jaw+.2\nDeschamps: square.3 mouthW+.2 forehead+.2 lips-.2\nGuendouzi: thin.3 long.3 noseL+.3\nPayet: round.4 fat.2 cheekV+.2\nNasri: oval.3 browF.2 noseL+.1 young.2\nBarthez: oval.3 noseL+.3 browF.2\nUmtiti: square.3 lips+.4 noseW+.3\nJuninho: rect.3 jaw+.3 cheek+.1\nFekir: square.3 browF.3 jaw+.2\nDepay: square.3 jaw+.3 noseW+.2 lips+.2\nLacazette: oval.3 lips+.2 noseW+.2\nMaignan: rect.3 jaw+.2 lips+.2 noseW+.3\nBurak Yılmaz: rect.3 noseL+.3 jaw+.3\nReina: long.3 noseL+.3 jaw+.2\nLobotka: round.3 chinW+.2 noseW+.1\nHamšík: long.3 jaw+.2 cheek+.2\nKvaratskhelia: long.4 thin.3 noseL+.4 cheekV-.3\nNainggolan: oval.2 cheek+.4 eye-.2 browF.2\nDžeko: long.4 chinH+.3 noseL+.3 jaw+.2\nSmalling: long.4 noseL+.2 cheek+.2\nImmobile: rect.3 browF.3 jaw+.3\nMancini: oval.3 noseL+.3 thin.2\nPapu Gómez: round.3 jaw+.2 noseW+.1\nLuisão: long.5 thin.3 lips+.2\nOtamendi: square.3 jaw+.3 browF.3\nAimar: oval.3 thin.2 noseL+.2 young.2\nNani: thin.3 cheek+.4 lips+.2 cheekV-.2\nDe Ligt: square.3 jaw+.3 young.3\nReiziger: long.3 noseW+.3 lips+.2\nDirk Kuyt: long.3 noseL+.2 cheek+.3 eye-.1\nVan Hooijdonk: long.3 mouthW+.3 noseW+.2\nIcardi: rect.3 jaw+.3 cheek+.2\nFelipe Melo: square.4 jaw+.3 lips+.2\nŠkrtel: long.4 browF.4 cheek+.3 cheekV-.3\nMeireles: thin.4 long.3 cheekV-.3\nJoe Hart: long.3 jaw+.3 chinH+.2\nHartson: round.4 fat.4 chinW+.3 neckW.3\nS. Brown: oval.3 noseL+.3 earOut.4 browF.2\n"
+		-- Stars with their own skin tone, hairline, eyebrows and haircut. Their shapes above were measured from photos.
+		-- skin, hair   colours; line: height of the hairline at the front; side: how dark the shaved sides are; fade: where they get thicker
+		-- brow   at: inner end, bend and outer end; w: thickness; a: how dark; lips: tint
+		Game.STAR_LOOKS = JS.ordered({
+			Guendouzi = JS.ordered({
+				auto = true,
+				skin = 0xbd8763,
+				hair = 0x261a14,
+				beard = 0.4,
+				cut = JS.ordered({
+					fluff = JS.ordered({ h = 0.014, layers = 9, rep = 2.4 }, { "h", "layers", "rep" }),
+					tail = JS.ordered({ n = 300, wide = 1.6, r = 0.0017 }, { "n", "wide", "r" }),
+				}, { "fluff", "tail" }),
+			}, { "auto", "skin", "hair", "beard", "cut" }),
+			Cucurella = JS.ordered({
+				auto = true,
+				skin = 0xba825f,
+				hair = 0x2e2019,
+				beard = 0.85,
+				cut = JS.ordered({
+					fluff = JS.ordered({ h = 0.014, layers = 9, rep = 2.4 }, { "h", "layers", "rep" }),
+					tail = JS.ordered({ n = 300, wide = 1.6, r = 0.0017 }, { "n", "wide", "r" }),
+				}, { "fluff", "tail" }),
+			}, { "auto", "skin", "hair", "beard", "cut" }),
+			Puyol = JS.ordered({
+				auto = true,
+				skin = 0xc98f6e,
+				hair = 0x3a281c,
+				beard = 0.2,
+				cut = JS.ordered({
+					fluff = JS.ordered({ h = 0.012, layers = 8, rep = 2.4 }, { "h", "layers", "rep" }),
+					tail = JS.ordered({ n = 260, wide = 1.5, r = 0.0016 }, { "n", "wide", "r" }),
+				}, { "fluff", "tail" }),
+			}, { "auto", "skin", "hair", "beard", "cut" }),
+			["Forlán"] = JS.ordered({
+				auto = true,
+				skin = 0xcf9877,
+				hair = 0x9a7a4c,
+				browC = 0x5a4028,
+				cut = JS.ordered({
+					fluff = JS.ordered({ h = 0.012, layers = 8, rep = 2.4 }, { "h", "layers", "rep" }),
+					tail = JS.ordered({ n = 220, wide = 1.4, r = 0.0016, len = 0.06 }, { "n", "wide", "r", "len" }),
+				}, { "fluff", "tail" }),
+			}, { "auto", "skin", "hair", "browC", "cut" }),
+			Messi = JS.ordered({
+				auto = true,
+				skin = 0xc48a6a,
+				hair = 0x2e1e16,
+				browC = 0x33211a,
+				line = 0.069,
+				corner = 0.012,
+				side = 0.92,
+				fade = JS.arr({ [0] = -0.01, 0.03 }, 2),
+				beard = 0.95,
+				beardC = 0x5c3620,
+				hairs = JS.ordered({ n = 1700, len = 0.0085, wide = 0.0011, on = { lip = 1 } }, { "n", "len", "wide", "on" }),
+				lips = JS.arr({ [0] = 0.9, 0.85, 0.82 }, 3),
+				brow = JS.ordered({
+					at = JS.arr({ [0] = JS.arr({ [0] = 0.0125, 0.0175 }, 2), JS.arr({ [0] = 0.04, 0.0215 }, 2), JS.arr({ [0] = 0.0565, 0.0155 }, 2) }, 3),
+					w = 0.0042,
+					a = 0.8,
+				}, { "at", "w", "a" }),
+				face = { browF = 0.15 },
+				cut = JS.ordered({
+					fluff = JS.ordered({ dots = true, h = 0.005, layers = 5, rep = 2.2, lean = JS.arr({ [0] = 0.5, 0.2, -0.5 }, 3) }, { "dots", "h", "layers", "rep", "lean" }),
+					locks = JS.ordered({
+						n = 900,
+						len = 0.036,
+						short = 0.012,
+						lift = 0.62,
+						comb = JS.arr({ [0] = 0.9, 0.1, 0 }, 3),
+						mess = 0.22,
+						low = 0.012,
+						bend = 1.35,
+						front = 0.2,
+					}, { "n", "len", "short", "lift", "comb", "mess", "low", "bend", "front" }),
+				}, { "fluff", "locks" }),
+			}, { "auto", "skin", "hair", "browC", "line", "corner", "side", "fade", "beard", "beardC", "hairs", "lips", "brow", "face", "cut" }),
+			Neymar = JS.ordered({
+				auto = true,
+				skin = 0xb07c60,
+				hair = 0x2a1c14,
+				browC = 0x1d1512,
+				line = 0.066,
+				side = 0.5,
+				fade = JS.arr({ [0] = 0.02, 0.06 }, 2),
+				beard = 0.55,
+				beardC = 0x24170f,
+				cut = { fluff = JS.ordered({ dots = true, h = 0.006, layers = 7, rep = 2.4 }, { "dots", "h", "layers", "rep" }) },
+			}, { "auto", "skin", "hair", "browC", "line", "side", "fade", "beard", "beardC", "cut" }),
+			Haaland = JS.ordered({
+				auto = true,
+				skin = 0xdfa488,
+				hair = 0xb8965c,
+				browC = 0xa07a48,
+				line = 0.07,
+				corner = 0.01,
+				side = 0.9,
+				fade = JS.arr({ [0] = -0.09, -0.08 }, 2),
+				cut = JS.ordered({
+					fluff = JS.ordered({ dots = true, h = 0.004, layers = 4, rep = 2, lean = JS.arr({ [0] = 0, 0, -1.6 }, 3) }, { "dots", "h", "layers", "rep", "lean" }),
+					sweep = "back",
+					bun = 0.019,
+				}, { "fluff", "sweep", "bun" }),
+			}, { "auto", "skin", "hair", "browC", "line", "corner", "side", "fade", "cut" }),
+			["Vinícius Jr."] = JS.ordered({
+				auto = true,
+				skin = 0x61402f,
+				hair = 0x15110f,
+				line = 0.07,
+				side = 0.6,
+				fade = JS.arr({ [0] = 0.03, 0.06 }, 2),
+				cut = JS.ordered({
+					fluff = JS.ordered({ h = 0.009, layers = 7, rep = 2.6 }, { "h", "layers", "rep" }),
+					coils = JS.ordered({ len = 0.018, n = 480, low = 0.056, r = 0.0034 }, { "len", "n", "low", "r" }),
+				}, { "fluff", "coils" }),
+			}, { "auto", "skin", "hair", "line", "side", "fade", "cut" }),
+			Bellingham = JS.ordered({
+				auto = true,
+				skin = 0x966245,
+				hair = 0x1a1411,
+				line = 0.066,
+				side = 0.6,
+				fade = JS.arr({ [0] = 0.01, 0.05 }, 2),
+				beard = 0.12,
+				cut = JS.ordered({
+					fluff = JS.ordered({ h = 0.007, layers = 6, rep = 2.6 }, { "h", "layers", "rep" }),
+					coils = JS.ordered({ len = 0.014, low = 0.05 }, { "len", "low" }),
+				}, { "fluff", "coils" }),
+			}, { "auto", "skin", "hair", "line", "side", "fade", "beard", "cut" }),
+			["Mohamed Salah"] = JS.ordered({
+				auto = true,
+				skin = 0xa57359,
+				hair = 0x17120f,
+				line = 0.069,
+				side = 0.85,
+				fade = JS.arr({ [0] = -0.02, 0.03 }, 2),
+				beard = 1,
+				beardC = 0x17120f,
+				cut = JS.ordered({
+					fluff = JS.ordered({ h = 0.01, layers = 7, rep = 2.6 }, { "h", "layers", "rep" }),
+					coils = JS.ordered({ len = 0.02, low = 0.057 }, { "len", "low" }),
+				}, { "fluff", "coils" }),
+			}, { "auto", "skin", "hair", "line", "side", "fade", "beard", "beardC", "cut" }),
+			["Modrić"] = JS.ordered({
+				auto = true,
+				skin = 0xcb9272,
+				hair = 0x6a4a30,
+				browC = 0x5a3f2a,
+				line = 0.07,
+				side = 1,
+				fade = JS.arr({ [0] = -0.09, -0.08 }, 2),
+				beard = 0.4,
+				band = JS.ordered({ at = JS.arr({ [0] = 0.066, 0.072 }, 2), tilt = -0.02, color = 0x14110f }, { "at", "tilt", "color" }),
+				cut = JS.ordered({
+					fluff = JS.ordered({ dots = true, h = 0.004, layers = 4, rep = 2, lean = JS.arr({ [0] = 0, 0, -1.4 }, 3) }, { "dots", "h", "layers", "rep", "lean" }),
+					sweep = "back",
+					tail = JS.ordered({ n = 260, wave = 0.06, r = 0.0019, wide = 1.05, len = 0.05 }, { "n", "wave", "r", "wide", "len" }),
+				}, { "fluff", "sweep", "tail" }),
+			}, { "auto", "skin", "hair", "browC", "line", "side", "fade", "beard", "band", "cut" }),
+			["De Bruyne"] = JS.ordered({
+				auto = true,
+				skin = 0xd99b7e,
+				hair = 0x94643a,
+				browC = 0x94683c,
+				line = 0.068,
+				side = 0.9,
+				fade = JS.arr({ [0] = -0.03, 0.03 }, 2),
+				beard = 0.6,
+				beardC = 0x84502b,
+				cut = JS.ordered({
+					fluff = JS.ordered({ dots = true, h = 0.005, layers = 4, rep = 2, lean = JS.arr({ [0] = 0, 0, -1.2 }, 3) }, { "dots", "h", "layers", "rep", "lean" }),
+					sweep = "back",
+				}, { "fluff", "sweep" }),
+			}, { "auto", "skin", "hair", "browC", "line", "side", "fade", "beard", "beardC", "cut" }),
+			Zidane = JS.ordered({
+				auto = true,
+				bare = false,
+				skin = 0xbd8a6c,
+				hair = 0x33261d,
+				line = 0.085,
+				corner = 0.03,
+				side = 0.5,
+				top = 0.1,
+				fade = JS.arr({ [0] = 0.075, 0.08 }, 2),
+				beard = 0.4,
+				cut = {},
+			}, { "auto", "bare", "skin", "hair", "line", "corner", "side", "top", "fade", "beard", "cut" }),
+			Ronaldo = JS.ordered({
+				auto = true,
+				bare = false,
+				skin = 0x94654c,
+				hair = 0x1b1411,
+				line = 0.067,
+				side = 0.9,
+				tuft = true,
+				fade = JS.arr({ [0] = -0.09, -0.08 }, 2),
+				cut = {},
+			}, { "auto", "bare", "skin", "hair", "line", "side", "tuft", "fade", "cut" }),
+			Kahn = JS.ordered({
+				skin = 0xcf9676,
+				hair = 0xb48f58,
+				line = 0.061,
+				corner = 0.002,
+				side = 1,
+				fade = JS.arr({ [0] = -0.09, -0.06 }, 2),
+				brow = JS.ordered({
+					at = JS.arr({ [0] = JS.arr({ [0] = 0.0135, 0.0175 }, 2), JS.arr({ [0] = 0.041, 0.0215 }, 2), JS.arr({ [0] = 0.057, 0.0175 }, 2) }, 3),
+					w = 0.0038,
+					a = 0.55,
+				}, { "at", "w", "a" }),
+				lips = JS.arr({ [0] = 0.97, 0.9, 0.9 }, 3),
+				cut = JS.ordered({
+					sweep = true,
+					fluff = JS.ordered({ dots = true, h = 0.006, layers = 5, rep = 1.7, lean = JS.arr({ [0] = 0.6, 0, -0.2 }, 3) }, { "dots", "h", "layers", "rep", "lean" }),
+				}, { "sweep", "fluff" }),
+			}, { "skin", "hair", "line", "corner", "side", "fade", "brow", "lips", "cut" }),
+			["C. Ronaldo"] = JS.ordered({
+				skin = 0xc0875e,
+				line = 0.064,
+				side = 0.4,
+				fade = JS.arr({ [0] = 0.04, 0.07 }, 2),
+				brow = JS.ordered({
+					at = JS.arr({ [0] = JS.arr({ [0] = 0.013, 0.0185 }, 2), JS.arr({ [0] = 0.043, 0.0245 }, 2), JS.arr({ [0] = 0.057, 0.0185 }, 2) }, 3),
+					w = 0.0048,
+					a = 0.95,
+				}, { "at", "w", "a" }),
+				lips = JS.arr({ [0] = 0.97, 0.93, 0.93 }, 3),
+				cut = {
+					fluff = JS.ordered({ dots = true, h = 0.011, layers = 14, rep = 2.4, lean = JS.arr({ [0] = 0.5, 0.1, -0.5 }, 3), front = 0.45 }, { "dots", "h", "layers", "rep", "lean", "front" }),
+				},
+			}, { "skin", "line", "side", "fade", "brow", "lips", "cut" }),
+			["Mbappé"] = JS.ordered({
+				skin = 0x99633d,
+				line = 0.067,
+				side = 0.5,
+				fade = JS.arr({ [0] = 0.04, 0.065 }, 2),
+				brow = JS.ordered({
+					at = JS.arr({ [0] = JS.arr({ [0] = 0.014, 0.0195 }, 2), JS.arr({ [0] = 0.04, 0.0228 }, 2), JS.arr({ [0] = 0.056, 0.0185 }, 2) }, 3),
+					w = 0.004,
+					a = 0.8,
+				}, { "at", "w", "a" }),
+				lips = JS.arr({ [0] = 1, 0.91, 0.9 }, 3),
+				cut = { fluff = JS.ordered({ h = 0.012, layers = 12, rep = 2.6 }, { "h", "layers", "rep" }) },
+			}, { "skin", "line", "side", "fade", "brow", "lips", "cut" }),
+			Ronaldinho = JS.ordered({
+				skin = 0xa46a42,
+				line = 0.074,
+				side = 0.95,
+				fade = JS.arr({ [0] = -0.08, -0.05 }, 2),
+				brow = JS.ordered({
+					at = JS.arr({ [0] = JS.arr({ [0] = 0.014, 0.0215 }, 2), JS.arr({ [0] = 0.04, 0.0255 }, 2), JS.arr({ [0] = 0.056, 0.0195 }, 2) }, 3),
+					w = 0.0036,
+					a = 0.75,
+				}, { "at", "w", "a" }),
+				lips = JS.arr({ [0] = 1, 0.87, 0.86 }, 3),
+				band = JS.ordered({ at = JS.arr({ [0] = 0.082, 0.102 }, 2), tilt = -0.03, color = 0x15161a }, { "at", "tilt", "color" }),
+				cut = JS.ordered({
+					fluff = JS.ordered({ dots = true, h = 0.003, layers = 6, rep = 2.4, lean = JS.arr({ [0] = 0, 0, -1.6 }, 3) }, { "dots", "h", "layers", "rep", "lean" }),
+					tail = true,
+				}, { "fluff", "tail" }),
+			}, { "skin", "line", "side", "fade", "brow", "lips", "band", "cut" }),
+		}, { "Guendouzi", "Cucurella", "Puyol", "Forlán", "Messi", "Neymar", "Haaland", "Vinícius Jr.", "Bellingham", "Mohamed Salah", "Modrić", "De Bruyne", "Zidane", "Ronaldo", "Kahn", "C. Ronaldo", "Mbappé", "Ronaldinho" })
+	end
+end
