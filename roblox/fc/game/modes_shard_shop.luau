@@ -197,7 +197,7 @@ return function(Game)
 		Game.sellBtn = function(i)
 			local v = Game.sellPrice(JS.at(Game.draftInv.cards, i))
 			local team = inTeam(i)
-			return "<button type=\"button\" class=\"shopBuy sell" .. (if sellSure == i then " sure" else "") .. "\" data-i=\"" .. JS.s(i) .. "\"" .. (if not JS.t(v) or JS.t(team) then " disabled" else "") .. ">" .. (if not JS.t(v) then "Can’t be sold" else (if JS.t(team) then "In your team" else (if sellSure == i then "Tap to sell · 💠 " .. JS.s(Game.fmtShards(v)) else "Sell · 💠 " .. JS.s(Game.fmtShards(v))))) .. "</button>"
+			return "<button type=\"button\" class=\"shopBuy sell" .. (if sellSure == i then " sure" else "") .. "\" data-i=\"" .. JS.s(i) .. "\"" .. (if not JS.t(v) or JS.t(team) then " disabled" else "") .. ">" .. (if not JS.t(v) then "Free card" else (if JS.t(team) then "In your team" else (if sellSure == i then "Tap to sell · 💠 " .. JS.s(Game.fmtShards(v)) else "Sell · 💠 " .. JS.s(Game.fmtShards(v))))) .. "</button>"
 		end
 		Game.sellReset = function()
 			sellSure = -1

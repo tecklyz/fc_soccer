@@ -4,7 +4,7 @@ local NaN = 0 / 0
 return function(Game)
 	local DR_MIN, POOL_A, POOL_B, DR_RATES, drCost, sellMsg, drPage, drOdds, drView, drPoolCache, posNat, drPull
 	local shirtArt, drShirt, PITY_A, PITY_B, pityOf, drPullPool, drDo, RB_SHARDS, RB_ELITE, RB_ITEMS, rbOdds, rbOwed
-	local rbButton, robuxHTML, robuxWire, rbList, rbPick
+	local rbButton, robuxHTML, robuxWire, rbList, rbPick, codeList, codeWait, drCode, codePick
 	-- ----- Draft: spend draft tokens to pull a random player card (OVR 113–124) -----
 	-- Pool A is 121–124, Pool B 118–120, and everyone else is 113–117
 	-- chance of each OVR in percent; the lowest takes whatever is left (15.4%)
@@ -220,7 +220,7 @@ return function(Game)
 				return "<span class=\"pA\"><b>Pool A</b> 121–124 · guaranteed in " .. JS.s(PITY_A - pt.a) .. " draft" .. (if PITY_A - pt.a == 1 then "" else "s") .. "</span><span class=\"pB\"><b>Pool B</b> 118–120 or higher · guaranteed in " .. JS.s(PITY_B - pt.b) .. " draft" .. (if PITY_B - pt.b == 1 then "" else "s") .. "</span>"
 			end)()) .. "</div>\n    <div class=\"drBtns\"><button type=\"button\" class=\"drBuy\" id=\"dr1\"" .. (if JS.t(P.only) or (tk or NaN) < (cost or NaN) then " disabled" else "") .. "><b>1 Draft</b><span>" .. (if JS.t(P.only) then "Not open yet" else "🎟 " .. JS.s(cost)) .. "</span></button><button type=\"button\" class=\"drBuy\" id=\"dr10\"" .. (if JS.t(P.only) or (tk or NaN) < 10 * cost then " disabled" else "") .. "><b>10 Drafts</b><span>" .. (if JS.t(P.only) then "Not open yet" else "🎟 " .. JS.s(10 * cost)) .. "</span></button></div>"
 		end
-		el.innerHTML = "<div class=\"drHead\"><button type=\"button\" class=\"drBack\" id=\"drBack\" aria-label=\"Back\">‹</button><h1>Draft</h1><div class=\"drTok\" title=\"Star Shards\">💠 <b>" .. JS.s(Game.fmtShards(Game.draftInv.shards)) .. "</b></div><div class=\"drTok\" title=\"Rank-up points\">⭐ <b>" .. JS.s(JS.or_(Game.draftInv.rp, 0)) .. "</b></div><div class=\"drTok elite\" title=\"Elite rank-up points\">" .. JS.s(Game.ELITE_STAR) .. " <b>" .. JS.s(JS.or_(Game.draftInv.erp, 0)) .. "</b></div><div class=\"drTok\" title=\"Draft tokens\">🎟 <b>" .. JS.s(tk) .. "</b></div></div>\n    <div class=\"drCols\"><nav class=\"drSide\">" .. side .. "<button type=\"button\" class=\"drTab shop" .. (if drView == "shop" then " on" else "") .. "\" id=\"drShop\"><b>Star Shard shop</b><em>💠</em></button><button type=\"button\" class=\"drTab my" .. (if drView == "cards" then " on" else "") .. "\" id=\"drMine\"><b>My cards</b><em>" .. JS.s(JS.len(Game.draftInv.cards:filter(function(c) return not JS.t(c.gone) end))) .. "</em></button></nav><div class=\"drMain\">" .. JS.s(main) .. "</div></div>\n    <p class=\"sub drEarn\">Earn tokens by playing: 5 for a win, 3 for a draw, 2 for a loss, 25 for winning a League, World Cup or Champions League (play at least 5 matches yourself for each trophy). Each of those wins also gives " .. JS.s(Game.ELITE_WIN) .. " " .. JS.s(Game.ELITE_STAR) .. " elite rank-up points, the only way to take a player from 129 to 130. Every token you spend also gives " .. JS.s(Game.SHARDS_PER_DRAFT) .. " 💠 Star Shards. Cards you convert give ⭐ rank-up points. Spare draft players are used up to train your players in My Club.</p>"
+		el.innerHTML = "<div class=\"drHead\"><button type=\"button\" class=\"drBack\" id=\"drBack\" aria-label=\"Back\">‹</button><h1>Draft</h1><div class=\"drTok\" title=\"Star Shards\">💠 <b>" .. JS.s(Game.fmtShards(Game.draftInv.shards)) .. "</b></div><div class=\"drTok\" title=\"Rank-up points\">⭐ <b>" .. JS.s(JS.or_(Game.draftInv.rp, 0)) .. "</b></div><div class=\"drTok elite\" title=\"Elite rank-up points\">" .. JS.s(Game.ELITE_STAR) .. " <b>" .. JS.s(JS.or_(Game.draftInv.erp, 0)) .. "</b></div><div class=\"drTok\" title=\"Draft tokens\">🎟 <b>" .. JS.s(tk) .. "</b></div></div>\n    <div class=\"drCols\"><nav class=\"drSide\">" .. side .. "<button type=\"button\" class=\"drTab shop" .. (if drView == "shop" then " on" else "") .. "\" id=\"drShop\"><b>Star Shard shop</b><em>💠</em></button><button type=\"button\" class=\"drTab my" .. (if drView == "cards" then " on" else "") .. "\" id=\"drMine\"><b>My cards</b><em>" .. JS.s(JS.len(Game.draftInv.cards:filter(function(c) return not JS.t(c.gone) end))) .. "</em></button></nav><div class=\"drMain\">" .. JS.s(main) .. "</div></div>\n    <div class=\"drCode\"><b>Secret code</b><input id=\"drCodeIn\" maxlength=\"32\" placeholder=\"Type a code\" autocomplete=\"off\" spellcheck=\"false\"><button type=\"button\" class=\"ibtn\" id=\"drCodeGo\">Redeem</button><span id=\"drCodeMsg\" aria-live=\"polite\"></span></div>\n    <p class=\"sub drEarn\">Earn tokens by playing: 5 for a win, 3 for a draw, 2 for a loss, 25 for winning a League, World Cup or Champions League (play at least 5 matches yourself for each trophy). Each of those wins also gives " .. JS.s(Game.ELITE_WIN) .. " " .. JS.s(Game.ELITE_STAR) .. " elite rank-up points, the only way to take a player from 129 to 130. Every token you spend also gives " .. JS.s(Game.SHARDS_PER_DRAFT) .. " 💠 Star Shards. Cards you convert give ⭐ rank-up points. Spare draft players are used up to train your players in My Club.</p>"
 		el.querySelectorAll(".drTab[data-i]"):forEach(function(b)
 			b.onclick = function()
 				drPage = JS.num(b.dataset.i)
@@ -262,6 +262,13 @@ return function(Game)
 		if JS.t(Game.S_("#dr10")) then
 			Game.S_("#dr10").onclick = function() return drDo(10) end
 		end
+		Game.S_("#drCodeIn").addEventListener("keydown", function(e)
+			e.stopPropagation()
+			if e.key == "Enter" then
+				drCode()
+			end
+		end)
+		Game.S_("#drCodeGo").onclick = drCode
 	end
 	
 	-- guarantees: Pool A (121–124) by the 50th draft, Pool B or higher (118–124) by the 20th; each counter restarts when you get that pool
@@ -464,7 +471,7 @@ return function(Game)
 			Game.upgSave()
 			r.o = 130
 		end
-		r.g = "code"
+		r.g = "robux"
 		r.dup = false
 		-- never offered to be turned into points
 		Game.drSave()
@@ -514,6 +521,107 @@ return function(Game)
 			Game.show("#drRevealOv", false)
 			Game.renderDraft()
 		end
+	end
+	
+	-- ----- Secret codes (takes the place of drCode in modes/draft.js). They work every time, like on the website.
+	-- The server checks the code; the scrambled codes are only in fc/server/Codes, where players can't get at them -----
+	-- what a code lets you choose from
+	codeList = function(k)
+		local L = JS.arr({}, 0)
+		if k == "p130" then
+			for n = 1, 16 do
+				L:push(JS.arr({ [0] = "TEC", n }, 2))
+			end
+			L:push(JS.arr({ [0] = "GER", 1 }, 2))
+		elseif k == "bdo" then
+			L:push(JS.unpack(Game.BDO_PLAYERS:map(function(p) return JS.arr({ [0] = Game.BDO.abbr, p.n }, 2) end):reverse()))
+		else
+			L:push(JS.unpack(JS.cat(JS.Object.entries(Game.OVR_STAR), JS.arr({ [0] = JS.arr({ [0] = "BAY", 1 }, 2) }, 1))))
+		end
+		local got = L:map(function(_t12)
+			local a = _t12[0]
+			local n = _t12[1]
+			return { a = a, n = n, o = Game.fullOvr(a, n), pos = posNat(a, n) }
+		end)
+		if k ~= "bdo" then
+			got:sort(function(x, y)
+				return (if JS.t((if x.pos == "GK" then 1 else 0) - (if y.pos == "GK" then 1 else 0)) then (if x.pos == "GK" then 1 else 0) - (if y.pos == "GK" then 1 else 0) else (if (x.a or NaN) < (y.a or NaN) then -1 else 1))
+			end)
+		end
+		return got
+	end
+	
+	-- on the server: tokens, points and shards
+	Game.bankCode = function()
+		Game.draftInv.tokens = JS.add(JS.or_(Game.draftInv.tokens, 0), 100)
+		Game.draftInv.rp = JS.add(JS.or_(Game.draftInv.rp, 0), 1000)
+		Game.draftInv.shards = JS.add(JS.or_(Game.draftInv.shards, 0), 100000)
+		Game.draftInv.erp = JS.add(JS.or_(Game.draftInv.erp, 0), 500)
+		Game.drSave()
+	end
+	
+	-- on the server: the player you chose with a code
+	Game.bankCodePick = function(k, a, n)
+		local x = codeList(k):find(function(q) return q.a == a and q.n == n end)
+		if not JS.t(x) then
+			return nil
+		end
+		local r = Game.drAdd(x)
+		r.g = "code"
+		r.dup = false
+		-- never offered to be turned into points
+		JS.at(Game.draftInv.cards, r.i).free = true
+		-- free players can't be sold
+		Game.drSave()
+		return r
+	end
+	
+	drCode = function()
+		local code = JS.m.toLowerCase(JS.m.trim(JS.or_(Game.S_("#drCodeIn").value, "")))
+		if not JS.t(code) or JS.t(codeWait) then
+			return
+		end
+		codeWait = true
+		local k = Game.Bank.code(code)
+		codeWait = false
+		if JS.t(Game.S_("#draftOv").hidden) then
+			return
+		end
+		if JS.t(k) and k ~= "no" then
+			Game.S_("#drCodeIn").value = ""
+			Game.renderDraft()
+		end
+		local msg = Game.S_("#drCodeMsg")
+		if not JS.t(k) or k == "no" then
+			msg.textContent = (if JS.t(k) then "That code doesn't work." else "Could not check the code. Try again in a moment.")
+			msg.className = "bad"
+		elseif k == "cur" then
+			msg.textContent = "Code worked: +100,000 💠 Star Shards, +100 🎟 draft tokens, +1,000 ⭐ rank-up points and +500 red elite rank-up points."
+			msg.className = "ok"
+		else
+			codePick(k)
+		end
+	end
+	
+	codePick = function(k)
+		local L = codeList(k)
+		local ov = Game.S_("#drRevealOv")
+		ov.className = "ov drRev pick"
+		Game.show("#drRevealOv", true)
+		ov.innerHTML = "<h2 class=\"drH\">Choose your player</h2><div class=\"revGrid\">" .. L:map(function(x, i)
+			return "<button type=\"button\" class=\"pickC\" data-i=\"" .. JS.s(i) .. "\">" .. JS.s(Game.dCardHTML(x)) .. "</button>"
+		end):join("") .. "</div><button type=\"button\" class=\"ibtn revCancel\">Cancel</button>"
+		ov.querySelectorAll(".pickC"):forEach(function(b)
+			b.onclick = function()
+				local x = JS.at(L, JS.num(b.dataset.i))
+				local r = Game.Bank.codePick(x.a, x.n)
+				if JS.t(r) then
+					Game.drReveal(JS.arr({ [0] = r }, 1))
+				end
+			end
+			return b.onclick
+		end)
+		ov.querySelector(".revCancel").onclick = function() return Game.show("#drRevealOv", false) end
 	end
 	
 	-- ----- What the server is asked to do with your cards (added to modes/draft.js). Everything a player sends is checked -----
@@ -648,6 +756,7 @@ return function(Game)
 		rbOwed = function(k)
 			return JS.or_((if k == "p130" then Game.draftInv.owe130 else (if k == "bdo" then Game.draftInv.oweBdo else 0)), 0)
 		end
+		codeWait = false
 		Game.isCard = function(i)
 			return JS.Number.isInteger(i) and (i or NaN) >= 0 and (i or NaN) < (JS.len(Game.draftInv.cards) or NaN) and not JS.t(JS.at(Game.draftInv.cards, i).gone)
 		end

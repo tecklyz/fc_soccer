@@ -2,6 +2,8 @@
 -- swapped in at a time. A player's game can only ask for things; what it gets is decided here.
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Engine = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Engine"))
+local Codes = require(script.Parent.Codes)
+local sha256 = require(script.Parent.Sha256)
 local JS = Engine.JS
 
 local DRAFT, UPG, LINEUP = "fcfifa-draft", "fcfifa-upg", "fcfifa-lineup"
@@ -9,6 +11,7 @@ local MATCH_TIME = 55 -- seconds: the shortest match is 60 on the clock
 local LEFT_TIME = 30 -- a win because the opponent left
 local CUP_MATCHES = 5 -- matches you have to play yourself for each trophy prize
 local MAX_RATE = 15 -- requests a second
+local CODE_WAIT = 1 -- seconds between two secret codes, so nobody can guess them by trying thousands
 local DIVISIONS = 6 -- in Head to Head, from Amateur to FC Champion
 
 local Bank = { owns = { [DRAFT] = true, [UPG] = true } }
@@ -75,6 +78,20 @@ local asks = {}
 function asks.draft(_, page, n) return whole(page) and whole(n) and Game.bankDraft(page, n) end
 function asks.buy(_, page, a, n) return whole(page) and type(a) == "string" and whole(n) and Game.bankBuy(page, a, n) end
 function asks.pick(_, kind, a, n) return type(kind) == "string" and type(a) == "string" and whole(n) and Game.bankPick(kind, a, n) end
+-- a secret code. "no" if it's wrong; if it lets you choose a player, that is remembered until you do
+function asks.code(s, code)
+	if type(code) ~= "string" or #code > 128 or os.clock() - (s.codeAt or -CODE_WAIT) < CODE_WAIT then return nil end
+	s.codeAt = os.clock()
+	local kind = Codes[sha256("fccode|" .. code)]
+	if not kind then return "no" end
+	if kind == "cur" then Game.bankCode() else s.codePick = kind end
+	return kind
+end
+function asks.codePick(s, a, n)
+	local r = s.codePick and type(a) == "string" and whole(n) and Game.bankCodePick(s.codePick, a, n)
+	if r then s.codePick = nil end
+	return r
+end
 function asks.sell(_, i) return whole(i) and Game.bankSell(i) end
 function asks.feed(_, n) return whole(n) and Game.feedCard(n) end
 function asks.rank(_, n) return whole(n) and Game.bankRank(n) end

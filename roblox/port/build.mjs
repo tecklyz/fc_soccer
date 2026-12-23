@@ -84,7 +84,7 @@ const PATCH = { 'players/looks.js': [['plays[a][i]', 'plays[a].charAt(i)'], ["c[
   'online/sync.js': [['now - net.sendT < 33', 'now - net.sendT < 48']], // 20 times a second: Roblox slows down anything that sends much more
   'players/body.js': [["n + col + (stroke || '')", "'' + n + col + (stroke || '')"]],
 };
-// the Robux shop, instead of secret codes. It is switched on and off in fc/shared/Products.luau
+// the Robux shop. It is switched on and off in fc/shared/Products.luau
 const ROBUX_SHOP = {
   'modes/draft.js': [
     ['    cost: 10,\n', ''],
@@ -98,12 +98,9 @@ const ROBUX_SHOP = {
     ["<b>124 guaranteed</b> every draft, same chance for everyone</span>", "<b>124 guaranteed</b> · you have ${tk} ticket${tk === 1 ? '' : 's'}</span><span class=\"pB\">${rbOdds()}</span>"],
     ['title="Draft tokens">🎟 <b>${tk}</b>', 'title="Draft tokens">🎟 <b>${draftInv.tokens || 0}</b>'],
     ['<button type="button" class="drTab shop${drView', '<button type="button" class="drTab shop${drView === \'robux\' ? \' on\' : \'\'}" id="drRobux"><b>Robux shop</b><em>👑</em></button><button type="button" class="drTab shop${drView'],
-    ['    <div class="drCode">', '', '    <p class="sub drEarn">'],
     [', the only way to take a player from 129 to 130', ', which take a player from 129 to 130'],
     ["  if (drView === 'shop') shopWire();", "  $('#drRobux').onclick = () => {\n    drView = 'robux';\n    renderDraft();\n  };\n  robuxWire(el);\n  if (drView === 'shop') shopWire();"],
-    ["  $('#drCodeIn').addEventListener", '}\n', '// guarantees: Pool A'],
-    ['// secret codes (they work', '', 'function drDo(n) {'],
-    ['Secret code</em>', 'Robux shop</em>'],
+    ["x.g === 'code' ?", "x.g === 'robux' ? '<em class=\"gTag\">Robux shop</em>' : x.g === 'code' ?"],
   ],
   'modes/shard-shop.js': [["The Ballon d'Or cards aren't sold here.", "Ballon d'Or players are in the Robux shop."], ["'Free card'", "'Can’t be sold'"]],
   'modes/my-club.js': [['Champions League or League to get 100.', 'Champions League or League to get 100, or get 50 in the Robux shop (in Draft).']],
@@ -118,13 +115,14 @@ const NO_SHOP = {
     ['id="dr10"${tk < 10 * cost ?', 'id="dr10"${P.only || tk < 10 * cost ?'],
     ['<span>🎟 ${cost}</span>', "<span>${P.only ? 'Not open yet' : '🎟 ' + cost}</span>"],
     ['<span>🎟 ${10 * cost}</span>', "<span>${P.only ? 'Not open yet' : '🎟 ' + 10 * cost}</span>"],
-    ['    <div class="drCode">', '', '    <p class="sub drEarn">'],
-    ["  $('#drCodeIn').addEventListener", '}\n', '// guarantees: Pool A'],
-    ['// secret codes (they work', '', 'function drDo(n) {'],
   ],
-  'modes/shard-shop.js': [["'Free card'", "'Can’t be sold'"]],
 };
 Object.assign(PATCH, /^local ON = true/m.test(fs.readFileSync(new URL('../fc/shared/Products.luau', import.meta.url), 'utf8')) ? ROBUX_SHOP : NO_SHOP);
+// secret codes are checked by the server (port/codes.js); the scrambled codes go into a server script, not into the game
+PATCH['modes/draft.js'].push(['// secret codes (they work', '', 'function drDo(n) {']);
+const codes = [...read('modes/draft.js').matchAll(/^  '([0-9a-f]{64})': '(\w+)',$/gm)];
+if (!codes.length) throw new Error('no secret codes found');
+fs.writeFileSync(new URL('../fc/server/Codes.luau', import.meta.url), `-- Made by port/build.mjs from the website's code. The scrambled secret codes and what each one gives\nreturn {\n${codes.map(([, h, k]) => `\t["${h}"] = "${k}",\n`).join('')}}\n`);
 // Cards, tokens, shards and ranks belong to the server, which runs this same code. In a player's game (Bank.on) these places ask it instead
 const BANK = {
   'teams/squad.js': [
@@ -186,7 +184,7 @@ const source = (f) => {
     if (s.split(a).length !== 2) throw new Error(`${f}: expected once: ${a}`);
     s = s.replace(a, () => b);
   }
-  if (f === 'modes/draft.js') s = "import { CLUB_N, Robux, cardBase, lineups, sellCard, shopBuy } from 'roblox';\n" + s + add('./robux-shop.js') + add('./bank-draft.js');
+  if (f === 'modes/draft.js') s = "import { CLUB_N, Robux, cardBase, lineups, sellCard, shopBuy } from 'roblox';\n" + s + add('./robux-shop.js') + add('./codes.js') + add('./bank-draft.js');
   if (f === 'modes/my-club.js') s = "import { bankClub, feedCard, isBusy, isCard } from 'roblox';\n" + s + add('./bank-club.js');
   if (/\bBank\./.test(s)) s = "import { Bank } from 'roblox';\n" + s;
   return s;

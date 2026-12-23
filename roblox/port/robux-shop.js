@@ -58,7 +58,7 @@ function bankPick(k, a, n) {
     upgSave();
     r.o = 130;
   }
-  r.g = 'code';
+  r.g = 'robux';
   r.dup = false; // never offered to be turned into points
   drSave();
   return r;

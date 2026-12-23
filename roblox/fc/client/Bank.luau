@@ -44,6 +44,8 @@ end
 function Bank.draft(page, n) return tap("draft", page, n) end
 function Bank.buy(page, a, n) return tap("buy", page, a, n) end
 function Bank.pick(kind, a, n) return tap("pick", kind, a, n) end
+function Bank.code(code) return tap("code", code) end
+function Bank.codePick(a, n) return tap("codePick", a, n) end
 function Bank.sell(i) return tap("sell", i) end
 function Bank.feed(n) return tap("feed", n) end
 function Bank.rank(n) return tap("rank", n) end
